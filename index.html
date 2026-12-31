@@ -110,15 +110,19 @@ section{scroll-margin-top:78px}
 .card{
   position:relative;display:flex;flex-direction:column;gap:12px;
   background:linear-gradient(180deg,#2c190a 0%,#190f07 100%);
-  border:1px solid var(--gold-line);border-radius:18px;padding:16px 16px 18px;
+  border:1px solid var(--gold-line);border-radius:18px;padding:0;overflow:hidden;
   transition:transform .25s, border-color .25s, box-shadow .25s;
 }
 .card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(215,174,99,.10);border-radius:13px;pointer-events:none}
-.card::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(150px 90px at 85% 0%,rgba(215,174,99,.16),transparent 70%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2;background:radial-gradient(150px 90px at 85% 0%,rgba(215,174,99,.16),transparent 70%)}
 .card:hover{transform:translateY(-4px);border-color:rgba(215,174,99,.55);box-shadow:0 22px 44px -26px #000}
 .card:hover::after{opacity:1}
-.card-top{display:flex;align-items:center;gap:12px}
-.dish{width:84px;height:84px;flex:0 0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.card-head{display:flex;flex-direction:column;gap:2px}
+.photo{margin:0;position:relative;aspect-ratio:3/2;overflow:hidden;background:#1a0f07}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,5,0) 58%,rgba(18,10,5,.72) 100%);pointer-events:none}
+.card:hover .photo img{transform:scale(1.05)}
+.card-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px 18px;flex:1}
 .card h3{margin:0;font-size:19px;font-weight:800;color:var(--gold-soft);line-height:1.35}
 .card .meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:3px}
 .desc{margin:0;font-size:14.5px;line-height:1.9;color:var(--muted)}
@@ -191,75 +195,7 @@ section{scroll-margin-top:78px}
   <linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#f7e8c1"/><stop offset="1" stop-color="#8c6222"/>
   </linearGradient>
-  <radialGradient id="gPlate" cx="50%" cy="34%" r="72%">
-    <stop offset="0" stop-color="#412813"/><stop offset="1" stop-color="#150c05"/>
-  </radialGradient>
-  <linearGradient id="gRice" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f8e5b6"/><stop offset="1" stop-color="#bc8a3e"/>
-  </linearGradient>
-
-  <g id="dishBase">
-    <circle cx="100" cy="100" r="94" fill="url(#gPlate)"/>
-    <circle cx="100" cy="100" r="93" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
-    <circle cx="100" cy="100" r="85" fill="none" stroke="url(#gGold)" stroke-width=".8" stroke-dasharray="2 5" opacity=".6"/>
-    <ellipse cx="100" cy="128" rx="63" ry="29" fill="url(#gRice)"/>
-    <ellipse cx="100" cy="122" rx="52" ry="22" fill="#fbeecb" opacity=".5"/>
-    <g fill="#fff6dd" opacity=".6">
-      <circle cx="74" cy="122" r="1.7"/><circle cx="86" cy="134" r="1.5"/><circle cx="97" cy="139" r="1.6"/>
-      <circle cx="110" cy="135" r="1.5"/><circle cx="124" cy="125" r="1.7"/><circle cx="131" cy="134" r="1.4"/>
-      <circle cx="64" cy="132" r="1.4"/><circle cx="104" cy="126" r="1.3"/><circle cx="118" cy="142" r="1.3"/>
-    </g>
   </g>
-
-  <symbol id="dish-meat" viewBox="0 0 200 200">
-    <use href="#dishBase"/>
-    <g fill="var(--meat,#8d3d1d)">
-      <ellipse cx="84" cy="103" rx="18" ry="12"/>
-      <ellipse cx="117" cy="99" rx="15" ry="11"/>
-      <ellipse cx="100" cy="112" rx="15" ry="10"/>
-    </g>
-    <g fill="var(--meat2,#b4552a)" opacity=".9">
-      <ellipse cx="78" cy="98" rx="9" ry="5"/>
-      <ellipse cx="120" cy="95" rx="7" ry="4"/>
-      <ellipse cx="98" cy="107" rx="8" ry="4"/>
-    </g>
-    <circle cx="66" cy="112" r="4.4" fill="#87a05c"/><circle cx="135" cy="116" r="3.8" fill="#a8321f"/>
-  </symbol>
-
-  <symbol id="dish-bird" viewBox="0 0 200 200">
-    <use href="#dishBase"/>
-    <g>
-      <ellipse cx="100" cy="104" rx="34" ry="22" fill="var(--meat,#8d3d1d)"/>
-      <ellipse cx="100" cy="98" rx="26" ry="14" fill="var(--meat2,#b4552a)" opacity=".85"/>
-      <path d="M66 100c-8-6-14-4-16 2 6 4 12 4 16-2z" fill="var(--meat,#8d3d1d)"/>
-      <circle cx="132" cy="96" r="8" fill="var(--meat,#8d3d1d)"/>
-      <path d="M140 94l9 3-9 3z" fill="#e6c179"/>
-      <circle cx="133" cy="94" r="1.6" fill="#2a1707"/>
-      <path d="M96 118c-6 4-8 10-6 14M112 118c6 4 8 10 6 14" stroke="#e6c179" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    </g>
-    <circle cx="70" cy="118" r="4" fill="#87a05c"/><circle cx="134" cy="118" r="3.4" fill="#a8321f"/>
-  </symbol>
-
-  <symbol id="dish-skewer" viewBox="0 0 200 200">
-    <use href="#dishBase"/>
-    <g stroke="url(#gGold)" stroke-width="2" stroke-linecap="round">
-      <path d="M52 86 L148 66"/><path d="M52 102 L150 86"/><path d="M52 118 L146 106"/>
-    </g>
-    <g fill="var(--meat,#8d3d1d)">
-      <rect x="74" y="76" width="18" height="14" rx="5" transform="rotate(-11 83 83)"/>
-      <rect x="100" y="71" width="18" height="14" rx="5" transform="rotate(-11 109 78)"/>
-      <rect x="126" y="66" width="16" height="13" rx="5" transform="rotate(-11 134 72)"/>
-      <rect x="74" y="92" width="18" height="14" rx="5" transform="rotate(-9 83 99)"/>
-      <rect x="100" y="88" width="18" height="14" rx="5" transform="rotate(-9 109 95)"/>
-      <rect x="126" y="84" width="16" height="13" rx="5" transform="rotate(-9 134 90)"/>
-    </g>
-    <g fill="var(--meat2,#b4552a)" opacity=".9">
-      <rect x="76" y="109" width="16" height="12" rx="4" transform="rotate(-7 84 115)"/>
-      <rect x="100" y="105" width="16" height="12" rx="4" transform="rotate(-7 108 111)"/>
-      <rect x="124" y="101" width="14" height="11" rx="4" transform="rotate(-7 131 106)"/>
-    </g>
-    <circle cx="62" cy="128" r="4" fill="#87a05c"/><circle cx="138" cy="124" r="3.4" fill="#a8321f"/>
-  </symbol>
 
   <symbol id="seal" viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="47" fill="#160d06" stroke="url(#gGold)" stroke-width="1.6"/>
@@ -327,76 +263,92 @@ section{scroll-margin-top:78px}
       </div>
       <div class="menu-grid">
 
-        <article class="card" style="--meat:#8d3d1d;--meat2:#b4552a">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-meat"/></svg>
-            <div><h3>صينية الغزالة</h3><div class="meta">حمام ولحم مندي ومشاوي</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-1-ghazala.webp" alt="صينية الغزالة: حمام ولحم مندي ومشاوي على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية الغزالة</h3><div class="meta">حمام ولحم مندي ومشاوي</div></div>
+            <p class="desc">3 فرد حمام، 3 قطع لحم مندي سوبر اسبيشيال، كيلو مشاوي (ربع ك كفتة، ربع ك طرب، ربع ك شيش، ربع ك سجق، نص ك ممبار)، 2 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="off">بعد الخصم</span><span class="price">1999<small>ج.م</small></span></div>
           </div>
-          <p class="desc">3 فرد حمام، 3 قطع لحم مندي سوبر اسبيشيال، كيلو مشاوي (ربع ك كفتة، ربع ك طرب، ربع ك شيش، ربع ك سجق، نص ك ممبار)، 2 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="off">بعد الخصم</span><span class="price">1999<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#8f4a1c;--meat2:#c07a35">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-bird"/></svg>
-            <div><h3>صينية 2027</h3><div class="meta">بطة مندي وحمام</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-2-2027.webp" alt="صينية 2027: بطة مندي وحمام ولحم مندي على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية 2027</h3><div class="meta">بطة مندي وحمام</div></div>
+            <p class="desc">بطة مندي، 3 فرد حمام، 3 قطع لحم مندي سوبر اسبيشيال، نص ك كفتة، نص ك ممبار، 2 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="off">بعد الخصم</span><span class="price">2027<small>ج.م</small></span></div>
           </div>
-          <p class="desc">بطة مندي، 3 فرد حمام، 3 قطع لحم مندي سوبر اسبيشيال، نص ك كفتة، نص ك ممبار، 2 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="off">بعد الخصم</span><span class="price">2027<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#7f3a1b;--meat2:#a9542a">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-meat"/></svg>
-            <div><h3>صينية بابا المندي</h3><div class="meta">حمام ولحم مندي</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-3-baba-mandi.webp" alt="صينية بابا المندي: حمام ولحم مندي ومشاوي على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية بابا المندي</h3><div class="meta">حمام ولحم مندي</div></div>
+            <p class="desc">4 فرد حمام، 4 قطع لحم مندي سوبر اسبيشيال، نص ك كفتة، نص ك سجق، نص ك شيش، نص ك ممبار، 2 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="off">بعد الخصم</span><span class="price">2500<small>ج.م</small></span></div>
           </div>
-          <p class="desc">4 فرد حمام، 4 قطع لحم مندي سوبر اسبيشيال، نص ك كفتة، نص ك سجق، نص ك شيش، نص ك ممبار، 2 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="off">بعد الخصم</span><span class="price">2500<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#93431f;--meat2:#bd6231">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-skewer"/></svg>
-            <div><h3>صينية مزيكا</h3><div class="meta">مشاوي مشكلة</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-4-mazika.webp" alt="صينية مزيكا: مشاوي مشكلة على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية مزيكا</h3><div class="meta">مشاوي مشكلة</div></div>
+            <p class="desc">2 كيلو ونص مشاوي (نص ك ريش، نص ك كباب، نص ك كفتة، نص ك طرب، نص ك سجق)، 2 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="price">3250<small>ج.م</small></span></div>
           </div>
-          <p class="desc">2 كيلو ونص مشاوي (نص ك ريش، نص ك كباب، نص ك كفتة، نص ك طرب، نص ك سجق)، 2 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="price">3250<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#6f3115;--meat2:#9c4a22">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-bird"/></svg>
-            <div><h3>صينية الجريمة</h3><div class="meta">فخدة ضاني وبطة</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-5-gareema.webp" alt="صينية الجريمة: فخدة ضاني وبطة مندي على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية الجريمة</h3><div class="meta">فخدة ضاني وبطة</div></div>
+            <p class="desc">فخدة ضاني، بطة كاملة مندي، كيلو كفتة، نص ك طرب، كيلو ممبار، 3 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="price">4500<small>ج.م</small></span></div>
           </div>
-          <p class="desc">فخدة ضاني، بطة كاملة مندي، كيلو كفتة، نص ك طرب، كيلو ممبار، 3 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="price">4500<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#8a3a1a;--meat2:#b95a2b">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-bird"/></svg>
-            <div><h3>صينية البركان</h3><div class="meta">ديك رومي كامل</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-6-borkan.webp" alt="صينية البركان: ديك رومي كامل على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية البركان</h3><div class="meta">ديك رومي كامل</div></div>
+            <p class="desc">ديك رومي من 8 إلى 10 كيلو، 5 فرد حمام، كيلو كفتة، كيلو سجق، كيلو ممبار، 3 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="price">5500<small>ج.م</small></span></div>
           </div>
-          <p class="desc">ديك رومي من 8 إلى 10 كيلو، 5 فرد حمام، كيلو كفتة، كيلو سجق، كيلو ممبار، 3 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="price">5500<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#7c3a18;--meat2:#a9552a">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-skewer"/></svg>
-            <div><h3>صينية الكبير أوي</h3><div class="meta">ربع تيس وطواجن</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-7-kebeer.webp" alt="صينية الكبير أوي: ربع تيس وطواجن ومشاوي" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية الكبير أوي</h3><div class="meta">ربع تيس وطواجن</div></div>
+            <p class="desc">ربع تيس مندي سوبر اسبيشيال، 4 ك مشاوي (كيلو كفتة، كيلو طرب، كيلو شيش، كيلو سجق)، فرخة مندي، فرخة مشوي، كيلو ممبار، 2 طاجن ملوخية، 2 طاجن خضار مشكل، 2 طاجن بامية، 3 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="price">7000<small>ج.م</small></span></div>
           </div>
-          <p class="desc">ربع تيس مندي سوبر اسبيشيال، 4 ك مشاوي (كيلو كفتة، كيلو طرب، كيلو شيش، كيلو سجق)، فرخة مندي، فرخة مشوي، كيلو ممبار، 2 طاجن ملوخية، 2 طاجن خضار مشكل، 2 طاجن بامية، 3 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="price">7000<small>ج.م</small></span></div>
         </article>
 
-        <article class="card" style="--meat:#66301a;--meat2:#964a26">
-          <div class="card-top">
-            <svg class="dish" aria-hidden="true"><use href="#dish-meat"/></svg>
-            <div><h3>صينية الدمار الشامل</h3><div class="meta">تشكيلة كاملة</div></div>
+        <article class="card">
+          <figure class="photo">
+            <img src="platter-8-damar.webp" alt="صينية الدمار الشامل: تشكيلة مشاوي وحمام وفراخ على أرز" width="720" height="480" loading="lazy" decoding="async">
+          </figure>
+          <div class="card-body">
+            <div class="card-head"><h3>صينية الدمار الشامل</h3><div class="meta">تشكيلة كاملة</div></div>
+            <p class="desc">كيلو ريش وطرب وكباب، كيلو كفتة، كيلو كبدة وكلاوي أو شيش طاووق، 3 جوز حمام، كيلو سجق، فرخة مشوي، فرخة مندي، كيلو ونص ممبار، 3 ك أرز، 4 سلطة</p>
+            <div class="price-row"><span class="price">7500<small>ج.م</small></span></div>
           </div>
-          <p class="desc">كيلو ريش وطرب وكباب، كيلو كفتة، كيلو كبدة وكلاوي أو شيش طاووق، 3 جوز حمام، كيلو سجق، فرخة مشوي، فرخة مندي، كيلو ونص ممبار، 3 ك أرز، 4 سلطة</p>
-          <div class="price-row"><span class="price">7500<small>ج.م</small></span></div>
         </article>
 
       </div>
